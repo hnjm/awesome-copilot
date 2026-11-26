@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-01
+lastUpdated: 2026-11-26
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -838,6 +838,14 @@ These flags apply only to the current invocation — your persisted sandbox pref
 **Sandbox auth settings** *(v1.0.79-8+, breaking change)*: The `/sandbox` configuration dialog now groups git, `gh`, and (on macOS) keychain settings under a new **Auth** tab. The underlying settings keys moved from `sandbox.gitAuth`/`sandbox.ghAuth` to `sandbox.auth.git`/`sandbox.auth.gh`. There is no automatic migration — the old keys are silently ignored in settings files, and SDK requests that still send them are rejected as invalid. Update any saved configuration to the new key names.
 
 **`worktreeBaseRef` setting** *(v1.0.79-8+)*: Controls whether `/worktree`, `/worktree new`, and the `--worktree` startup flag create the new worktree from `HEAD` or from the remote default branch. All three now default to `HEAD`; previously `--worktree` defaulted to starting from the remote default branch. Set this in `/settings` if you want worktrees to branch from the remote default instead.
+
+**`env` setting** *(v1.0.116+)*: Sets environment variables for every process Copilot starts — shell commands, local LSP and MCP servers, hooks, and extensions — with or without the sandbox enabled.
+
+**Sandbox user policy** *(v1.0.115+)*: Use `sandbox.userPolicy.seatbelt.extraMachLookups` to allow specific macOS Mach service lookups in sandboxed commands without enabling Keychain access. On Windows, sandbox package queries are enabled by default; set `sandbox.userPolicy.capabilities` to `[]` to opt out. `/sandbox policy` shows which GitHub account sandboxed `gh` commands use.
+
+**`showTimelineTimestamps` setting** *(v1.0.115+)*: Shows start times, end times, and elapsed durations on timeline items.
+
+**Plugin and MCP overlap warning** *(v1.0.116+)*: Copilot CLI warns when a plugin and a standalone MCP server connect to the same endpoint, and `/mcp` shows how to disable one of them.
 
 The `--attachment` flag (available in prompt mode, `-p`) lets you attach files — images or native documents — to the initial prompt in non-interactive mode:
 
