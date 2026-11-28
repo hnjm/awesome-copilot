@@ -3,7 +3,7 @@ title: 'Building Custom Agents'
 description: 'Learn how to create specialized GitHub Copilot agents with custom personas, tool integrations, and domain expertise.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-09
+lastUpdated: 2026-11-28
 estimatedReadingTime: '10 minutes'
 tags:
   - agents
@@ -57,6 +57,8 @@ When a user selects a custom agent in VS Code or assigns it to an issue via the 
 Every agent file has two parts: YAML frontmatter and Markdown instructions.
 
 ### Frontmatter Fields
+
+> **Tool lists in Copilot CLI (v1.0.117+)**: Subagents respect the `tools` list in their custom agent file, even when the file has no prompt body, and custom agents can opt in to tools through explicit tool exposure. Keep `tools` as narrow as the agent's job requires.
 
 ```yaml
 ---

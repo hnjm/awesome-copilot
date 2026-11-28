@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-01
+lastUpdated: 2026-11-28
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -432,11 +432,16 @@ CLI settings use **camelCase** naming. Key settings added in recent releases:
 | `defaultMode` | Startup mode for new interactive sessions (e.g., `interactive`, `autopilot`, `plan`) (v1.0.81+) |
 | `defaultPermissionMode` | Default approval behaviour for new interactive sessions, independent from `defaultMode` (v1.0.81+) |
 
+| `env` | Environment variables set for every process Copilot starts — shell commands, local LSP and MCP servers, hooks, and extensions — with or without the sandbox (v1.0.116+) |
+| `sandbox.userPolicy.network.extraCaCertificates` | Custom CA certificates that sandboxed commands should trust when going through a TLS-intercepting proxy; set in user or managed settings (v1.0.117+) |
+
 > **Note**: Older snake_case names (e.g., `include_gitignored`, `auto_updates_channel`) are still accepted for backward compatibility, but camelCase is now the preferred format.
 
 > **Session restore after a crash (v1.0.81+)**: If the CLI is interrupted unexpectedly — a crash or a machine restart — startup now offers to restore any sessions that were still open, so you don't have to reopen each terminal by hand.
 
 > **Piping an auth token (v1.0.81+)**: Use `copilot login --with-token` to read an authentication token from stdin instead of going through the interactive browser or device-code flow — useful for scripted or containerized setups where a token is already available in the environment.
+
+> **MCP approvals and names (v1.0.117+)**: Approving an MCP server's tools for a session or location no longer also approves Copilot's built-in requests (such as shell commands) when the server name matches a built-in permission type. MCP server names are matched case-insensitively in `/mcp` commands and `--disable-mcp-server`. `/mcp` also warns when a plugin and a standalone MCP server connect to the same endpoint (v1.0.116+).
 
 In addition to the main config file, GitHub Copilot CLI reads two optional per-project files for repository-specific overrides:
 
