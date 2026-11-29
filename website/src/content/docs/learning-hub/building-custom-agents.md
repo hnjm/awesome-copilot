@@ -3,7 +3,7 @@ title: 'Building Custom Agents'
 description: 'Learn how to create specialized GitHub Copilot agents with custom personas, tool integrations, and domain expertise.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-09
+lastUpdated: 2026-11-29
 estimatedReadingTime: '10 minutes'
 tags:
   - agents
@@ -94,6 +94,8 @@ tools: ['codebase', 'terminal', 'github']
 | `github` | Interact with GitHub APIs (issues, PRs, etc.) |
 | `fetch` | Make HTTP requests to external APIs |
 | `edit` | Modify files in the workspace |
+
+In Copilot CLI (v1.0.117+), custom agents can opt in to tools explicitly, and subagents respect the tool list in their agent file even when the file has no prompt body.
 
 For MCP server tools, reference them by server name (e.g., `postgres`, `docker`). See [Understanding MCP Servers](../understanding-mcp-servers/) for details.
 
