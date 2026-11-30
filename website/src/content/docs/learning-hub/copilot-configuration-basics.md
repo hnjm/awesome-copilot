@@ -432,6 +432,11 @@ CLI settings use **camelCase** naming. Key settings added in recent releases:
 | `defaultMode` | Startup mode for new interactive sessions (e.g., `interactive`, `autopilot`, `plan`) (v1.0.81+) |
 | `defaultPermissionMode` | Default approval behaviour for new interactive sessions, independent from `defaultMode` (v1.0.81+) |
 
+| `env` | Environment variables set for every process Copilot starts — shell commands, local LSP and MCP servers, hooks, and extensions — with or without the sandbox (v1.0.116+) |
+| `sandbox.userPolicy.network.extraCaCertificates` | Custom CA certificates trusted by sandboxed commands, for use behind TLS-intercepting proxies; set in user or managed settings (v1.0.117+) |
+
+> **Explicit tool exposure (v1.0.117+)**: Custom agents can opt in to specific tools, and subagents respect the `tools` list in their custom agent file even when the file has no prompt.
+
 > **Note**: Older snake_case names (e.g., `include_gitignored`, `auto_updates_channel`) are still accepted for backward compatibility, but camelCase is now the preferred format.
 
 > **Session restore after a crash (v1.0.81+)**: If the CLI is interrupted unexpectedly — a crash or a machine restart — startup now offers to restore any sessions that were still open, so you don't have to reopen each terminal by hand.
