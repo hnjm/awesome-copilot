@@ -681,6 +681,8 @@ Use `/diagnose` when a session is behaving unexpectedly — it inspects session 
 
 **Worktree switch reliability (v1.0.82+)**: If you start typing a new message while `/worktree` or `/move` is preparing a worktree switch, that message is no longer dropped when the switch completes.
 
+**Session resume and prompt recovery** *(v1.0.119+)*: In terminals that support the Program Resume Protocol (OSC 7577), saved local sessions resume automatically when the terminal restarts. Press **Up** to recall prompts you submitted with Enter but canceled with **Ctrl+C** before they were sent. `/move` now preserves in-progress merges, cherry-picks, and reverts in the new worktree.
+
 The `/ask` command lets you ask a quick question without affecting your conversation history. The current session context is preserved, so you can use it for one-off lookups without derailing an ongoing task. Responses are rendered as full markdown, including tables and formatted links:
 
 ```
