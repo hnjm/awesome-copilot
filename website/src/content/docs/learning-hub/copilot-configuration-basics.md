@@ -719,6 +719,15 @@ The `/usage` command displays session metrics such as the number of tokens consu
 /limits predict
 ```
 
+**Recent CLI additions (v1.0.119–v1.0.120)**:
+
+- `--extension-preload` *(v1.0.120+)*: a repeatable flag that loads trusted Node.js modules before extensions start in local CLI sessions.
+- `--blind` *(v1.0.120+)*: use with `--model` to hide the selected model in the terminal during blind evaluations.
+- Extension approval *(v1.0.120+)*: approve a user-installed extension once for all repositories and folders, or only for folders under the current location's parent.
+- Change session directory tool *(v1.0.119+)*: enable it in `/settings` to let the agent move the session's tools to another existing directory mid-session without reloading project configuration.
+- Automatic session resume *(v1.0.119+)*: terminals that support the Program Resume Protocol (OSC 7577) automatically resume saved local sessions on restart.
+- The CLI now always uses the concise transcript; the classic interactive transcript option was removed in v1.0.120.
+
 The `/compact` command summarizes the conversation history to free up context window space while preserving the thread of the conversation. Use it when your context is getting full but you do not want to start a fresh session:
 
 ```
