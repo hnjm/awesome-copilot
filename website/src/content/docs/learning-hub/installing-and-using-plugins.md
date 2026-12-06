@@ -3,7 +3,7 @@ title: 'Installing and Using Plugins'
 description: 'Learn how to find, install, and manage plugins that extend GitHub Copilot CLI with reusable agents, skills, hooks, and integrations.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-01
+lastUpdated: 2026-12-06
 relatedArticles:
   - ./building-custom-agents.md
   - ./creating-effective-skills.md
@@ -194,6 +194,8 @@ Pinning to a SHA guarantees that everyone on the team installs plugins from exac
 - **Reproducible CI environments** — ensure builds always use the same plugin versions
 - **Change control** — review and approve plugin updates before rolling them out team-wide
 - **Stability** — prevent breaking changes in upstream marketplaces from impacting your team without notice
+
+**ZIP archive sources** *(v1.0.121+)*: Marketplace plugins can also be installed from an HTTPS ZIP archive, with optional SHA-256 verification of the downloaded file. This is handy for plugins distributed from internal artifact stores or release assets.
 
 ## Installing Plugins
 
