@@ -413,6 +413,10 @@ A: In v1.0.66+, the agent can propose draft skill additions or improvements as i
 
 This opens a review flow where you can accept, reject, or defer each proposed change — giving you full control over how your skill library evolves. No changes are applied until you approve them.
 
+**Q: Why does Copilot CLI warn that skill information was shortened or omitted?**
+
+A: Skill names and descriptions are included in the prompt within a character budget. As of v1.0.123, Copilot CLI warns when skill information is shortened or omitted because it exceeds that budget, and points to the `SKILL_CHAR_BUDGET` environment variable to adjust the limit. Keep descriptions concise, and list skills you don't need in `disabledSkills` — in `copilot -p` and resumed sessions, disabled skills are excluded from the budget warning and skill list.
+
 ## Common Pitfalls to Avoid
 
 - ❌ **Vague description**: "Code helper" doesn't help agents discover the skill
