@@ -525,6 +525,13 @@ The `/session delete` command removes sessions you no longer need:
 
 You can also press **x** on a highlighted session in the session picker (`--resume`) to delete it directly from the list.
 
+To list local or remote sessions without opening the interactive CLI, run `copilot sessions list` *(v1.0.125+)*. Add `--json` for script-friendly output:
+
+```bash
+copilot sessions list
+copilot sessions list --json
+```
+
 In the session picker, press **`s`** to cycle the sort order: relevance, last used, created, or name. The picker also shows the branch name and idle/in-use status for each session.
 
 **Sessions Sidebar and Tab** *(v1.0.76+)*: The Sessions Sidebar is a persistent panel for managing multiple concurrent sessions — switch between them, spawn new ones, and see their status at a glance, all without leaving your current session. As of v1.0.79, the Sessions Sidebar has graduated from experimental and is available by default alongside a dedicated **Sessions tab**. Enable or customize it in `/settings`:
