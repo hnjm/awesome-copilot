@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-01
+lastUpdated: 2026-12-17
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -431,6 +431,7 @@ CLI settings use **camelCase** naming. Key settings added in recent releases:
 | `stayInAutopilot` | Keep the CLI in autopilot mode after an autopilot task completes, instead of returning to interactive mode (v1.0.69+) |
 | `defaultMode` | Startup mode for new interactive sessions (e.g., `interactive`, `autopilot`, `plan`) (v1.0.81+) |
 | `defaultPermissionMode` | Default approval behaviour for new interactive sessions, independent from `defaultMode` (v1.0.81+) |
+| `reasoningSummary` | Choose automatic, concise, detailed, or no reasoning summaries (v1.0.126+) |
 
 > **Note**: Older snake_case names (e.g., `include_gitignored`, `auto_updates_channel`) are still accepted for backward compatibility, but camelCase is now the preferred format.
 
@@ -778,6 +779,8 @@ The `/permissions` command *(v1.0.78+)* opens an interactive picker for switchin
 ```
 
 Use `/permissions` as a quick mode switcher when you want to change how the agent handles tool approvals without remembering individual command names.
+
+> **Assisted Permissions (v1.0.127–1.0.128)**: Shell approval prompts now summarize what long or compound commands do before you decide, and prompt less often for eligible read-only PowerShell and `git -C` commands. If an automatic review fails, the reason appears in the session timeline and in non-interactive (`-p`) output.
 
 The `--effort` flag (shorthand for `--reasoning-effort`) controls how much computational reasoning the model applies to a request:
 
