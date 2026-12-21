@@ -3,7 +3,7 @@ title: 'Understanding MCP Servers'
 description: 'Learn how Model Context Protocol servers extend GitHub Copilot with access to external tools, databases, and APIs.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-08-28
+lastUpdated: 2026-12-21
 estimatedReadingTime: '8 minutes'
 tags:
   - mcp
@@ -67,6 +67,7 @@ MCP servers are configured per-workspace. GitHub Copilot CLI discovers server de
 |------|-------|-------|
 | `.mcp.json` | Repository root | Preferred for repo-shared configuration |
 | `.github/mcp.json` | Repository `.github/` folder | Auto-loaded workspace config (v1.0.61+) |
+| `.copilot/mcp-config.json` | Repository `.copilot/` folder | Loaded in trusted workspaces (v1.0.129+) |
 | `.vscode/mcp.json` | VS Code workspace | VS Code–compatible workspace config |
 | `devcontainer.json` | Dev container | Available when running inside a container |
 
@@ -214,6 +215,12 @@ Some MCP servers require authentication to connect to protected resources. GitHu
 - **`${input:variableName}` prompts**: VS Code will prompt for these values at runtime, keeping secrets out of committed files.
 
 > **Tip**: If your MCP server uses OAuth with Dynamic Client Registration but hosts its authorization metadata at a non-standard URL (as some enterprise servers like Atlassian Rovo do), Copilot CLI handles this automatically.
+
+*(v1.0.129+)* If a remote server's OAuth setup requires a specific callback path, set `auth.redirectPath` in its configuration.
+
+## MCP Apps
+
+MCP Apps let MCP servers show interactive app interfaces, not just return text. They are enabled by default in the [GitHub Copilot app](../github-copilot-app/) as of v1.8.0.
 
 ## How Agents Use MCP Tools
 
@@ -373,5 +380,6 @@ A: No. Copilot CLI automatically detects Azure DevOps repositories and disables 
 - **Build Agents**: [Building Custom Agents](../building-custom-agents/) — Create agents that leverage MCP tools
 - **Explore Examples**: Browse the [Agents Directory](../../agents/) for agents built around MCP server integrations
 - **Protocol Deep Dive**: [MCP Specification](https://spec.modelcontextprotocol.io/) — Learn the protocol details for building your own servers
+- **Release Notes**: [Copilot CLI changelog](https://github.com/github/copilot-cli/blob/main/changelog.md) and [Copilot app changelog](https://github.com/github/app/blob/main/changelog.md)
 
 ---

@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-01
+lastUpdated: 2026-12-21
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -191,6 +191,8 @@ my-monorepo/
 ```
 
 When you work inside `packages/api/`, Copilot loads configuration from `packages/api/.github/`, then `packages/.github/` (if it exists), then the root `.github/`. This layered discovery ensures the right context is active no matter where in the repository you're working.
+
+> *(v1.0.129+)* In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
 
 ### Personal Skills Directory
 
@@ -469,6 +471,8 @@ The model picker opens in a **full-screen view** with inline reasoning effort ad
 
 When you leave plan mode, the CLI automatically reverts to your session model. This pairing works well with repository model pinning — you can enforce a high-quality model for implementation while allowing a lighter model during exploration and planning.
 
+**Reasoning summaries** *(v1.0.126+)*: The `reasoningSummary` setting controls the reasoning summaries shown by the CLI: automatic, concise, detailed, or none.
+
 ### CLI Session Commands
 
 The `/settings` command (v1.0.61+) opens an interactive dialog to browse and edit all user settings in one place. Use it to discover available settings, toggle options, and update values without manually editing your config file:
@@ -570,6 +574,14 @@ The `/cd` command changes the working directory for the current session. Since v
 ```
 
 This is useful when you have multiple backgrounded sessions each focused on a different project directory.
+
+To give Copilot access to another folder without changing your working directory, use `/add-dir`. Added directories stay allowed across `/clear`, `/new`, `/resume`, and `/restart` *(v1.0.126+)*. With `--save` *(v1.0.129+)*, access is also remembered for future sessions in the same repository:
+
+```
+/add-dir ../shared-library --save
+/list-dirs     # view saved folders
+/remove-dir    # revoke access
+```
 
 The `/worktree` command (v1.0.61+, also aliased `/move`) creates a new git worktree and switches into it, moving any uncommitted changes along. This lets you start working on a parallel branch without leaving your current terminal session:
 
@@ -836,6 +848,10 @@ These flags apply only to the current invocation — your persisted sandbox pref
 > **Breaking change (v1.0.79)**: The setting was renamed from `allowDevToolCaches` to `allowDevToolAccess`. If you previously set `allowDevToolCaches` to `false` to opt out, update your `settings.json` to use `allowDevToolAccess` — the old key is silently ignored.
 
 **Sandbox auth settings** *(v1.0.79-8+, breaking change)*: The `/sandbox` configuration dialog now groups git, `gh`, and (on macOS) keychain settings under a new **Auth** tab. The underlying settings keys moved from `sandbox.gitAuth`/`sandbox.ghAuth` to `sandbox.auth.git`/`sandbox.auth.gh`. There is no automatic migration — the old keys are silently ignored in settings files, and SDK requests that still send them are rejected as invalid. Update any saved configuration to the new key names.
+
+**Isolated GitHub CLI config** *(v1.0.126+, breaking change)*: Sandboxed shells now always isolate `GH_CONFIG_DIR`. If you relied on a readable GitHub CLI config while `sandbox.auth.gh` was off, set `sandbox.auth.gh` to `true` to authenticate `gh` inside the sandbox.
+
+**Computer Use with MCP sandboxing** *(v1.0.129+)*: When MCP sandboxing is enabled, the built-in Computer Use tool is disabled by default. To opt in to running it unsandboxed, enable `sandbox.computerUseBypass` (also available in the `/sandbox` dialog).
 
 **`worktreeBaseRef` setting** *(v1.0.79-8+)*: Controls whether `/worktree`, `/worktree new`, and the `--worktree` startup flag create the new worktree from `HEAD` or from the remote default branch. All three now default to `HEAD`; previously `--worktree` defaulted to starting from the remote default branch. Set this in `/settings` if you want worktrees to branch from the remote default instead.
 

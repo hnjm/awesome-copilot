@@ -3,7 +3,7 @@ title: 'Getting Started with the GitHub Copilot app'
 description: 'Learn about the GitHub Copilot app, a desktop experience built for agent-native development. Understand its key features and who it''s for.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-02
+lastUpdated: 2026-12-21
 estimatedReadingTime: '8 minutes'
 tags:
   - copilot-app
@@ -89,6 +89,8 @@ For a hands-on guide to building canvases with `/create-canvas`, see [Working wi
 - Browse **Featured** integrations (for example Azure DevOps or Figma) and install them with one click
 - See what's already **Installed**, with consistent icons and source labels across plugin, skill, MCP server, canvas, and connector types
 - Create, edit, or remove your own **personal skills** directly in the app, without hand-authoring a `SKILL.md` file
+
+As of v1.8.0, Customize resources from GitHub are available to all users by default. The Canvas menu in the right panel also offers **Create a canvas** and **Discover more canvases**, and [MCP Apps](../understanding-mcp-servers/#mcp-apps) are enabled by default so MCP servers can show interactive interfaces.
 
 This makes Customize a good starting point if you want to extend the app's capabilities but don't need the full `copilot plugin` CLI workflow described in [Installing and Using Plugins](../installing-and-using-plugins/).
 
@@ -306,5 +308,6 @@ Enable Agent Merge to automate routine PR workflows:
 - **Set Up Your Repository**: [Copilot Configuration Basics](../copilot-configuration-basics/) — Add custom agents, skills, and instructions
 - **Understand Agent Skills**: [Creating Effective Skills](../creating-effective-skills/) — Build reusable task guidance
 - **Automate with Hooks**: [Automating with Hooks](../automating-with-hooks/) — Add guardrails to autonomous work
+- **Stay Current**: [GitHub Copilot app changelog](https://github.com/github/app/blob/main/changelog.md)
 
 ---
