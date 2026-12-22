@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-01
+lastUpdated: 2026-12-22
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -169,6 +169,8 @@ A well-organized Copilot configuration directory looks like this:
     ├── typescript-conventions.instructions.md
     └── api-design.instructions.md
 ```
+
+*(v1.0.129+)* In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
 
 ### Monorepo Support
 
@@ -469,6 +471,10 @@ The model picker opens in a **full-screen view** with inline reasoning effort ad
 
 When you leave plan mode, the CLI automatically reverts to your session model. This pairing works well with repository model pinning — you can enforce a high-quality model for implementation while allowing a lighter model during exploration and planning.
 
+**Retired or disabled models** *(v1.0.128+)*: If your current model is retired or disabled for your account, the CLI switches to an available Copilot model.
+
+**Audio attachments** *(v1.0.128+)*: When using GPT-6.3 Astra, you can attach WAV, MP3, M4A, WebM, or Ogg recordings to your prompts.
+
 ### CLI Session Commands
 
 The `/settings` command (v1.0.61+) opens an interactive dialog to browse and edit all user settings in one place. Use it to discover available settings, toggle options, and update values without manually editing your config file:
@@ -478,6 +484,18 @@ The `/settings` command (v1.0.61+) opens an interactive dialog to browse and edi
 ```
 
 The settings dialog supports search — type to filter settings by name. Changes take effect immediately.
+
+If you edit `settings.json` by hand, the CLI *(v1.0.129+)* reports actionable errors for malformed JSON and warns about invalid settings. Non-interactive runs exit with an error on malformed JSON, so check this file if an automated run starts failing.
+
+**Saved folder access** *(v1.0.129+)*: `/add-dir` grants access to a directory outside your launch folder. Add `--save` (or choose to save from an eligible permission prompt) to keep that access for future sessions in the same repository:
+
+```
+/add-dir ../shared-lib --save   # grant and remember access
+/list-dirs                      # view allowed and saved folders
+/remove-dir                     # revoke access
+```
+
+Only save folders you want every future session in the repository to be able to access.
 
 *(v1.0.70+)* The `/settings` command and the `/model` command both support **`--repo` and `--local` flags** for explicitly scoping which layer of settings you want to view or edit:
 
@@ -608,7 +626,7 @@ The `/every` command (also available as `/loop` since v1.0.64) schedules a recur
 /every 1d /chronicle standup              # daily standup report via /chronicle
 ```
 
-The interval can be specified in seconds (`s`), minutes (`m`), or hours (`h`), and both commands can invoke other slash commands as their payload. To see and manage all your scheduled prompts, use `/every` with no argument — it opens the schedule manager. To cancel a running schedule, use `/every stop` or **Ctrl+C**.
+The interval can be specified in seconds (`s`), minutes (`m`), or hours (`h`), and both commands can invoke other slash commands as their payload. To see and manage all your scheduled prompts, use `/every` with no argument — it opens the schedule manager. To cancel a running schedule, use `/every stop` or **Ctrl+C**. In v1.0.128+, a recurring schedule also stops, with a warning explaining why, after eight consecutive access denials or invalid request bodies.
 
 > **Experimental**: `/every`, `/loop`, and `/after` are part of the experimental feature set. They appear in the `/experimental` slash command list — enable experimental features if they are not already visible in your current session.
 
