@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-01
+lastUpdated: 2026-12-24
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -253,7 +253,7 @@ Guide users through creating, reviewing, and deploying infrastructure code.
 
 ### Reusable Skills
 
-Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`.
+Skills are self-contained folders that package reusable capabilities. Store them in `.github/skills/`. GitHub Copilot CLI v1.0.129+ also loads project skills from `.copilot/skills/` in trusted workspaces.
 
 **Example skill** (`generate-tests/SKILL.md`):
 ```markdown
@@ -787,6 +787,18 @@ gh copilot --effort high "Refactor the authentication module"
 
 Accepted values are `low`, `medium`, and `high`. You can also set a default via the `effortLevel` config setting.
 
+### Saving Folder Access
+
+*(v1.0.129+)* To keep access to a folder in future sessions in the same repository, add `--save` to `/add-dir`. Eligible permission prompts also offer to save access.
+
+```
+/add-dir ../shared-library --save
+/list-dirs
+/remove-dir ../shared-library
+```
+
+Use `/list-dirs` to view saved folders and `/remove-dir` to revoke access. Save only folders you want Copilot to reach again later.
+
 ### CLI Startup Flags
 
 The `-C <directory>` flag changes the working directory before starting, similar to `git -C` (v1.0.42+). This is useful for scripts or aliases that need to start Copilot CLI in a specific project directory without a separate `cd`:
@@ -830,6 +842,8 @@ copilot --no-sandbox -p "Set up development environment with system tools"
 ```
 
 These flags apply only to the current invocation — your persisted sandbox preference remains unchanged.
+
+**Computer Use and MCP sandboxing** *(v1.0.129+)*: When MCP sandboxing is enabled, the built-in Computer Use feature is disabled by default. To opt in to running it **unsandboxed**, use the `sandbox.computerUseBypass` setting or the `/sandbox` dialog. Organizations can also control this through managed settings.
 
 **`allowDevToolAccess` sandbox setting** *(v1.0.78+ as `allowDevToolCaches`, renamed to `allowDevToolAccess` in v1.0.79 — breaking change)*: When the sandbox is enabled, this setting grants sandboxed builds access to toolchain caches, registries, config files, and installs (npm cache, pip cache, Go module cache, etc.) so builds work without extra setup. Set it to `false` in `/settings` to opt out if you want a stricter sandbox that blocks all toolchain access.
 
@@ -935,3 +949,4 @@ Now that you understand Copilot configuration, explore how to create powerful cu
 - **[Defining Custom Instructions](../defining-custom-instructions/)** - Create persistent context for your projects
 - **[Creating Effective Skills](../creating-effective-skills/)** - Build reusable task folders with bundled assets
 - **[Building Custom Agents](../building-custom-agents/)** - Develop specialized assistants
+- **[Copilot CLI changelog](https://github.com/github/copilot-cli/blob/main/changelog.md)** - Track new and changed CLI settings and commands
