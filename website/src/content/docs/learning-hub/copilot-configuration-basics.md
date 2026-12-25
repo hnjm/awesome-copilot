@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-01
+lastUpdated: 2026-12-25
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -191,6 +191,8 @@ my-monorepo/
 ```
 
 When you work inside `packages/api/`, Copilot loads configuration from `packages/api/.github/`, then `packages/.github/` (if it exists), then the root `.github/`. This layered discovery ensures the right context is active no matter where in the repository you're working.
+
+*(v1.0.129+)* In trusted workspaces, Copilot CLI also loads project skills from `.copilot/skills/` ([changelog](https://github.com/github/copilot-cli/blob/main/changelog.md)).
 
 ### Personal Skills Directory
 
@@ -836,6 +838,10 @@ These flags apply only to the current invocation — your persisted sandbox pref
 > **Breaking change (v1.0.79)**: The setting was renamed from `allowDevToolCaches` to `allowDevToolAccess`. If you previously set `allowDevToolCaches` to `false` to opt out, update your `settings.json` to use `allowDevToolAccess` — the old key is silently ignored.
 
 **Sandbox auth settings** *(v1.0.79-8+, breaking change)*: The `/sandbox` configuration dialog now groups git, `gh`, and (on macOS) keychain settings under a new **Auth** tab. The underlying settings keys moved from `sandbox.gitAuth`/`sandbox.ghAuth` to `sandbox.auth.git`/`sandbox.auth.gh`. There is no automatic migration — the old keys are silently ignored in settings files, and SDK requests that still send them are rejected as invalid. Update any saved configuration to the new key names.
+
+**Computer Use with MCP sandboxing** *(v1.0.129+)*: The built-in Computer Use tool is disabled by default when MCP sandboxing is enabled. To run it unsandboxed, opt in with the `sandbox.computerUseBypass` setting, available in the `/sandbox` dialog and through managed settings. Enable it only if you accept that Computer Use runs outside the sandbox's protections.
+
+**Saved directory access** *(v1.0.129+)*: Use `/add-dir <dir> --save`, or an eligible permission prompt, to keep access to a folder for future sessions in the same repository. `/list-dirs` shows saved folders and `/remove-dir` revokes access.
 
 **`worktreeBaseRef` setting** *(v1.0.79-8+)*: Controls whether `/worktree`, `/worktree new`, and the `--worktree` startup flag create the new worktree from `HEAD` or from the remote default branch. All three now default to `HEAD`; previously `--worktree` defaulted to starting from the remote default branch. Set this in `/settings` if you want worktrees to branch from the remote default instead.
 
