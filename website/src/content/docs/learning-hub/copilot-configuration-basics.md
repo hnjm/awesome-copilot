@@ -3,7 +3,7 @@ title: 'Copilot Configuration Basics'
 description: 'Learn how to configure GitHub Copilot at user, workspace, and repository levels to optimize your AI-assisted development experience.'
 authors:
   - GitHub Copilot Learning Hub Team
-lastUpdated: 2026-09-01
+lastUpdated: 2026-12-26
 estimatedReadingTime: '10 minutes'
 tags:
   - configuration
@@ -206,6 +206,8 @@ In addition to repository-level skills, GitHub Copilot CLI supports **personal s
 ```
 
 The `~/.agents/skills/` path aligns with the VS Code GitHub Copilot for Azure extension's default skill discovery path, while `~/.copilot/skills/` matches the Copilot CLI configuration directory. Both are supported for personal skills.
+
+> **Project `.copilot/` directory (v1.0.129+)**: In trusted workspaces, the CLI also loads project skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
 
 ### Pinning Model and Effort via `.github/copilot/settings.json`
 
@@ -513,6 +515,16 @@ You can also name a session at startup with the `--name` flag, and resume it by 
 ```bash
 copilot --name "auth-refactor"          # start a session with a given name
 copilot --resume="auth-refactor"        # resume that session by name
+```
+
+To reopen all the local sessions you had loaded when you last quit in the current folder, use `copilot --resume-all` *(v1.0.130 pre-release)*.
+
+**Saved folder access** *(v1.0.129+)*: `/add-dir` grants access to a directory outside your workspace. Add `--save` (or choose to save from an eligible permission prompt) to keep that access for future sessions in the same repository. Review and revoke saved folders with `/list-dirs` and `/remove-dir`:
+
+```
+/add-dir ../shared-library --save
+/list-dirs
+/remove-dir ../shared-library
 ```
 
 The `/session delete` command removes sessions you no longer need:
@@ -858,6 +870,12 @@ copilot -p "Summarize the architecture shown in these diagrams" \
 ```
 
 This is useful in automated pipelines where you want to pass visual or document context (screenshots, design specs, PDF reports) to the model without interactive file selection. Multiple `--attachment` flags can be specified to include several files at once.
+
+**Flex service tier** *(v1.0.130 pre-release)*: In prompt mode (`-p`), `--service-tier flex` requests lower-cost processing on supported models. It suits automated work that can tolerate waiting, and offers a configurable timeout with optional fallback to the standard tier:
+
+```bash
+copilot -p "Summarize open TODOs in this repository" --service-tier flex
+```
 
 The `COPILOT_HOME` environment variable sets the Copilot CLI configuration directory. It is the preferred replacement for the `--config-dir` flag, which is deprecated:
 
